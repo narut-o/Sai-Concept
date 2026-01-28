@@ -1,0 +1,343 @@
+@import "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap";
+/* [project]/Desktop/sai-concept-node/app/globals.css [app-client] (css) */
+:root {
+  --bg-main: #faf7f2;
+  --bg-section: #f1eadf;
+  --bg-card: #fff;
+  --text-primary: #1f1f1f;
+  --text-secondary: #6f6f6f;
+  --border-soft: #e4ddd3;
+  --accent: #b65a2a;
+  --accent-hover: #8f451f;
+  --shadow-soft: 0 20px 40px #00000014;
+}
+
+*, :before, :after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: Outfit, sans-serif;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.hero {
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  background: radial-gradient(circle at top, #fffaf4 0%, var(--bg-main) 60%);
+  position: absolute;
+  inset: 0;
+}
+
+.hero-grid {
+  transform-origin: top;
+  background-image: linear-gradient(#0000000a 1px, #0000 1px), linear-gradient(90deg, #0000000a 1px, #0000 1px);
+  background-size: 60px 60px;
+  position: absolute;
+  inset: 0;
+}
+
+.hero-content {
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.hero-logo {
+  filter: drop-shadow(0 25px 45px #0000002e);
+  max-width: 420px;
+  height: auto;
+}
+
+.tagline {
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 1.5rem;
+  font-size: .95rem;
+}
+
+.subtitle {
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: .5rem;
+  font-size: .8rem;
+}
+
+.scroll-indicator {
+  letter-spacing: .2em;
+  color: var(--text-secondary);
+  font-size: .7rem;
+  animation: 2s infinite pulse;
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-line {
+  background: linear-gradient(180deg, var(--accent), transparent);
+  width: 1px;
+  height: 60px;
+  margin: .6rem auto 0;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: .5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.nav {
+  z-index: 100;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+  background: #faf7f2e6;
+  position: sticky;
+  top: 0;
+}
+
+.nav-inner {
+  justify-content: center;
+  gap: .5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  overflow-x: auto;
+}
+
+.nav-item {
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  background: none;
+  border: 1px solid #0000;
+  padding: .6rem 1.2rem;
+  font-size: .72rem;
+  transition: all .3s;
+}
+
+.nav-item:hover {
+  border-color: var(--accent);
+}
+
+.nav-item.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+.category-section {
+  opacity: 0;
+  margin-bottom: 6rem;
+  transition: all .7s;
+  transform: translateY(40px);
+}
+
+.category-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-header {
+  border-bottom: 1px solid var(--border-soft);
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  display: flex;
+}
+
+.section-number {
+  color: var(--accent);
+  font-family: Space Mono, monospace;
+  font-size: .85rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 400;
+}
+
+.section-line {
+  background: linear-gradient(90deg, var(--accent), transparent);
+  flex: 1;
+  height: 1px;
+}
+
+.products-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  display: grid;
+}
+
+.product-card {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-soft);
+  border-radius: 16px;
+  transition: transform .35s, box-shadow .35s;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px #0000001f;
+}
+
+.product-image-container {
+  height: 200px;
+  overflow: hidden;
+}
+
+.product-image {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.product-title {
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 1.25rem 1.5rem;
+  font-size: .9rem;
+}
+
+.product-list {
+  padding: 0 1.5rem 1.75rem;
+}
+
+.product-item {
+  border-bottom: 1px dashed var(--border-soft);
+  justify-content: space-between;
+  padding: .45rem 0;
+  display: flex;
+}
+
+.product-item:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.item-size {
+  color: var(--text-secondary);
+  font-family: Space Mono, monospace;
+  font-size: .75rem;
+}
+
+.footer {
+  background: var(--bg-section);
+  border-top: 1px solid var(--border-soft);
+  padding: 4rem 2rem;
+}
+
+.footer-content {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-family: Space Mono, monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.footer-tagline {
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: .5rem;
+  font-size: .75rem;
+}
+
+.contact-info {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  display: flex;
+}
+
+.contact-item {
+  color: var(--text-secondary);
+  align-items: center;
+  gap: .6rem;
+  display: flex;
+}
+
+.contact-icon {
+  border: 1px solid var(--accent);
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.copyright {
+  color: var(--text-secondary);
+  margin-top: 2rem;
+  font-size: .7rem;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 2rem 1rem 4rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image-container {
+    height: 160px;
+  }
+
+  .hero-logo {
+    max-width: 280px;
+  }
+}
+
+/*# sourceMappingURL=Desktop_sai-concept-node_app_globals_75c13806.css.map*/
